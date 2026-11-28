@@ -8,8 +8,13 @@ import {supplementModules} from './dist/supplement-catalog.js';
 const imageFiles = new Set();
 const validStages = stages => Array.isArray(stages) && stages.every(t => [1,2,3].includes(t));
 const https = url => assert.equal(new URL(url).protocol, 'https:', url);
+const names = new Set();
 for (const record of atlas) {
   assert(record.name && record.sign && record.next && record.sourceLabel, record.name);
+  assert(!names.has(record.name), 'Duplicate sign: ' + record.name);
+  names.add(record.name);
+  assert(record.rate || record.rateNote, 'Missing frequency context: ' + record.name);
+  assert(record.photos?.length || record.figure, 'Missing case evidence: ' + record.name);
   assert(record.views.length && record.views.every(key => clinicalCatalog[key]), record.name);
   assert(validStages(record.stages) && record.stages.length, record.name);
   https(record.source);
@@ -47,6 +52,10 @@ for (const view of [...standards, ...supplements]) {
   assert(!html.includes('undefined'), view.id);
   const current = records.filter(record => record.stages.includes(view.trimester));
   assert.equal(html.includes('sign-stage-limit'), current.length === 0, view.id);
+  const primaryCards = html.split('<details class="sign-other">')[0];
+  for (const record of current) {
+    assert(primaryCards.includes(record.name.replaceAll('&', '&amp;')), 'Missing active sign: ' + record.name);
+  }
   const other = records.filter(record => !current.includes(record));
   if (other.length) assert(html.includes('다른 분기에서 평가하는 소견 (' + other.length + ')'), view.id);
 }

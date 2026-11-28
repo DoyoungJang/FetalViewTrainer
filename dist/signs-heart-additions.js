@@ -1,0 +1,131 @@
+// Additional observed cardiac signs. A still image is not a complete fetal echocardiogram.
+// Photo stages refer to the published image; [] means its exact gestational age was not stated.
+const pmc=id=>`https://pmc.ncbi.nlm.nih.gov/articles/${id}/`;
+const by4='https://creativecommons.org/licenses/by/4.0/';
+const registry='https://www.cdc.gov/birth-defects/media/pdfs/2026/04/Data-Brief-Birth-Defects-National-Estimates-2018-2022.pdf';
+const birth=(condition,value)=>({kind:`${condition} 출생 유병률`,value,population:'미국 11개 등록체계, 2018–2022. 생존출생 4,231,701건 분모에 모든 임신결과 증례를 포함한 값입니다. 초음파 소견의 양성예측도가 아닙니다.',url:registry+'#page=13',label:'CDC/NBDPN 2026 · p.13'});
+const photo=(file,caption,credit,url,stages,licenseUrl=by4)=>({file:'cases/extra-heart-'+file,caption,credit,url,licenseUrl,stages});
+const ebstein=pmc('PMC11122070');
+const ta=pmc('PMC10772931');
+const hlhs=pmc('PMC3917422');
+const iaa=pmc('PMC10608239');
+const arsa=pmc('PMC12033104');
+const rhabdo='https://www.frontiersin.org/journals/pediatrics/articles/10.3389/fped.2026.1822341/full';
+const tissue='https://onlinelibrary.wiley.com/doi/10.1002/uog.9070';
+
+export default [
+ {
+  views:['heart','orthogonal-4cv'],stages:[2,3],
+  name:'삼첨판의 심첨측 변위 · Ebstein anomaly suspicion',
+  sign:'4CV에서 삼첨판 중격엽 부착부가 비정상적으로 심첨 쪽에 있고, 그 위의 우심실 일부가 우심방에 포함된 듯 보입니다. 우심방 확장과 삼첨판 역류가 동반될 수 있습니다.',
+  next:'판막 부착부·기능성 우심실·역류를 여러 각도에서 확인합니다. 큰 우심방만으로 진단하지 않으며, 삼첨판 이형성증과 구분하고 폐동맥판·동맥관 혈류도 평가합니다.',
+  source:ebstein,sourceLabel:'Kavanaugh-McHugh et al. 2024 · 태아 Ebstein 증례',
+  rate:birth('Ebstein 기형','생존출생 10,000건당 0.8 (95% CI 0.7–0.9)'),
+  figure:{url:ebstein+'#jcdd-11-00147-f001',label:'Figure 1 · 28+6주, A 우심방 확장·삼첨판 역류; B 유출로·동맥관'},
+  photos:[photo('ebstein.jpg','28+6주. Figure 1A: 확장된 우심방과 삼첨판 역류(화살표). B: 우심실 유출로와 역방향 동맥관 혈류. 심한 Ebstein 기형 증례의 동반 소견입니다.','Kavanaugh-McHugh et al. 2024, Figure 1 · CC BY 4.0',ebstein+'#jcdd-11-00147-f001',[3])]
+ },
+ {
+  views:['heart','orthogonal-4cv'],stages:[2,3],
+  name:'우방실 연결 소실 · Tricuspid atresia suspicion',
+  sign:'우심방과 우심실 사이에 열리는 삼첨판과 유입 혈류가 보이지 않고, 밝은 조직 띠와 작은 우심실이 관찰됩니다.',
+  next:'컬러 설정과 입사각을 바꾸어 유입 소실을 확인하고, 심실중격 결손·대혈관 연결·폐혈류를 조사합니다. 작은 우심실만으로 삼첨판폐쇄와 PA/IVS를 구분할 수 없습니다.',
+  source:ta,sourceLabel:'Sourour & Powell 2023 · 산전 삼첨판폐쇄 증례',
+  rate:birth('삼첨판폐쇄','생존출생 10,000건당 0.8 (95% CI 0.7–0.9)'),
+  figure:{url:ta+'#fig1',label:'Figure 1 · 24주 4CV, 닫힌 삼첨판(*)·작고 두꺼운 우심실'},
+  photos:[photo('tricuspid-atresia.jpg','24주 4CV. 별표는 폐쇄된 삼첨판 부위입니다. 우심실이 작고 두꺼우며 중격이 좌심실 쪽으로 돌출합니다. 이 증례에는 폐동맥판 결여도 동반되었습니다.','Sourour & Powell 2023, Figure 1 · CC BY 4.0',ta+'#fig1',[2])]
+ },
+ {
+  views:['lvot','heart','vessels','aoarch'],stages:[2,3],
+  name:'좌심실 기능저하와 판막 개방 제한 · Critical aortic stenosis suspicion',
+  sign:'대동맥판 개방이 제한되고 좌심실이 확장되면서 수축이 약해지거나 내막이 밝게 보일 수 있습니다. 대동맥궁 역행 혈류·좌심방에서 우심방으로의 단락은 추가 단서입니다.',
+  next:'판막과 심실 기능, 승모판 유입·역류, 궁 혈류를 함께 평가합니다. 심박출량이 낮으면 협착이 심해도 속도가 높지 않을 수 있으며, 일부는 임신 중 좌심계 저형성으로 진행합니다.',
+  source:pmc('PMC9324970'),sourceLabel:'Tulzer et al. 2022 · 중증 대동맥판 협착 태아 연구',
+  rate:{kind:'시술 선정군 내 내막 섬유탄성증 소견',value:'103 / 103 (연구에서 모든 태아에 관찰)',population:'오스트리아 Linz, 2001–2020. 진행성 HLHS를 동반한 중증 AS로 태아 판막성형술을 받은 103태아의 선별된 집단입니다. 모든 태아 AS에 적용하는 빈도가 아닙니다.',url:pmc('PMC9324970'),label:'Tulzer et al. 2022 · Methods/Results'},
+  figure:{url:pmc('PMC9324970')+'#uog24792-fig-0001',label:'Figure 1 · 27주 중증 AS·진행성 HLHS, 이완말 4CV의 심실·판막 치수'}
+ },
+ {
+  views:['heart','orthogonal-4cv','lvot','vessels','aoarch'],stages:[2,3],
+  name:'작은 좌심실과 좌심계 폐쇄 · Hypoplastic left heart syndrome suspicion',
+  sign:'좌심실과 대동맥이 뚜렷하게 작고 승모판 또는 대동맥판을 통한 혈류가 제한되거나 소실됩니다. 대동맥궁이 동맥관 쪽에서 역행성으로 공급될 수 있습니다.',
+  next:'좌우 심실 차이만으로 확진하지 않습니다. 승모판·대동맥판·궁 전체와 난원공 및 폐정맥 도플러를 평가하고, 임신 중 변화와 출생 후 순환을 전문 심초음파로 확인합니다.',
+  source:hlhs,sourceLabel:'Wenners et al. 2013 · 산전 HLHS 증례',
+  rate:birth('HLHS','생존출생 10,000건당 2.6 (95% CI 2.4–2.7)'),
+  figure:{url:hlhs+'#F1',label:'Figure 1 · 산전 4CV, 저형성 좌심실; 개별 촬영 주수 미기재'},
+  photos:[photo('hlhs.jpg','Figure 1 산전 4CV: 작은 좌심실과 상대적으로 큰 우심계. 18주에 HLHS가 진단된 증례이며, 이 그림의 개별 촬영 주수는 원문에 따로 적혀 있지 않습니다.','Wenners et al. 2013, Figure 1 · CC BY 2.0',hlhs+'#F1',[],'https://creativecommons.org/licenses/by/2.0/')]
+ },
+ {
+  views:['rvot','heart','high-sax','threev','threevpa','ductarch'],stages:[2,3],
+  name:'폐동맥판 전향 혈류 소실 · Pulmonary atresia with intact ventricular septum suspicion',
+  sign:'심실중격 교통이 확인되지 않는 상태에서 폐동맥판 전향 혈류가 보이지 않습니다. 작거나 두꺼운 우심실, 삼첨판 역류, 동맥관에서 폐동맥으로 향하는 역행 공급이 동반될 수 있습니다.',
+  next:'저속 컬러·여러 단면으로 극심한 협착과 폐쇄를 구분하고, 관상동맥 연결과 우심실 크기·기능을 평가합니다. 태아 초음파만으로 우심실 의존성 관상순환을 배제할 수 없습니다.',
+  source:pmc('PMC3663157'),sourceLabel:'Polat & Danısman 2012 · 태아 PA/IVS 증례',
+  rate:{kind:'PA/IVS 출생 발생률',value:'생존출생 100,000건당 4.5',population:'영국·아일랜드 인구기반 연구, 1991–1995 생존출생 PA/IVS 183예. 산전 진단과 임신결과의 영향을 받는 과거 출생 자료이며 현재 한국의 빈도가 아닙니다.',url:'https://pubmed.ncbi.nlm.nih.gov/9714114/',label:'Daubeney et al. 1998 · UK/Eire 연구'},
+  figure:{url:pmc('PMC3663157')+'#F1',label:'Figure 1A · 시술 전 RVOT의 전향 혈류 소실; B/C는 28주 시술 후 회복 영상'}
+ },
+ {
+  views:['lvot','rvot','high-sax','pa-bifurcation'],stages:[2,3],
+  name:'두 대혈관의 우심실 기시 · Double-outlet right ventricle suspicion',
+  sign:'대동맥과 폐동맥의 기시를 각각 추적했을 때 두 동맥이 모두 주로 우심실에서 나옵니다. 심실중격 결손과 대혈관 위치 관계는 증례마다 다릅니다.',
+  next:'평행한 혈관이나 대동맥 기승 한 장만으로 DORV라 하지 않습니다. 두 판막의 심실 연결, VSD 위치, 유출로 협착과 궁을 여러 단면에서 확인합니다.',
+  source:pmc('PMC9551261'),sourceLabel:'2022 · DORV와 삼첨판폐쇄 산전 증례',
+  rate:birth('DORV','생존출생 10,000건당 2.6 (95% CI 2.5–2.8)'),
+  figure:{url:pmc('PMC9551261')+'#F4',label:'Figure 4 · 18주, 두 동맥의 우심실 우세 연결; 삼첨판폐쇄·폐동맥협착 동반'}
+ },
+ {
+  views:['vessels','aoarch','ductarch'],stages:[2,3],
+  name:'대동맥궁 연속성 단절 · Interrupted aortic arch suspicion',
+  sign:'3VT와 궁의 시상면을 연결해 보아도 상행대동맥에서 하행대동맥까지 이어지는 궁이 끊겨 보입니다. 작은 대동맥과 동맥관을 통한 하행대동맥 공급이 단서가 됩니다.',
+  next:'한 단면의 미표출을 단절로 판단하지 않습니다. 목 혈관 분지와 궁 전체를 추적하여 협착과 구분하고 VSD·흉선·동반 이상을 확인합니다. 확진 후 유전 평가와 출생 계획을 세웁니다.',
+  source:iaa,sourceLabel:'Vlădăreanu et al. 2023 · IAA type B 증례',
+  rate:birth('대동맥궁 단절','생존출생 10,000건당 1.1 (95% CI 1.0–1.2)'),
+  figure:{url:iaa+'#medicina-59-01838-f002',label:'Figure 2 · 22+3주 3VT, 상행대동맥궁의 연속성 소실'},
+  photos:[photo('iaa.jpg','22+3주(영상 표기) 3VT. 상행대동맥궁(AOA)이 하행대동맥까지 이어지지 않고 PA·DA가 커 보입니다. VSD·폐동맥판 이형성·ARSA·22q11.2 결실을 동반한 증례입니다.','Vlădăreanu et al. 2023, Figure 2 · CC BY 4.0',iaa+'#medicina-59-01838-f002',[2])]
+ },
+ {
+  views:['vessels','aoarch'],stages:[2,3],
+  name:'기관 뒤를 지나는 우쇄골하동맥 · Aberrant right subclavian artery',
+  sign:'3VT에서 머리 쪽으로 이동하면 우쇄골하동맥이 원위 대동맥궁에서 나와 기관 뒤를 지나 오른팔로 향합니다. 어깨 높이 횡단면에서는 뒤쪽 혈관이 직사각형의 한 변을 채울 수 있습니다.',
+  next:'PW와 연속 추적으로 동맥 기시를 확인하여 기정맥과 구분합니다. ARSA 자체로 염색체 이상을 진단하지 않으며, 고립 여부·동반 구조 이상·기존 선별검사 결과를 함께 해석합니다.',
+  source:arsa,sourceLabel:'Piura et al. 2024/2025 · ARSA 전향 연구',
+  rate:{kind:'검사 집단 내 ARSA 관찰률',value:'6 / 138 (4.3%)',population:'이스라엘 단일 3차기관, 2022.9–2023.2. 14–38주 일반 또는 표적 기형검사 의뢰 138임신의 관찰값으로 일반 인구 유병률과 구분합니다.',url:arsa,label:'Piura et al. · Results'},
+  figure:{url:arsa+'#Fig4',label:'Figure 4 · a 15주, b 23+6주; 어깨 높이 횡단면의 ARSA'},
+  photos:[photo('arsa.jpg','어깨 높이 횡단면 컬러. a: 15주, b: 23+6주. 노란 화살표가 기관 뒤에서 오른팔로 향하는 ARSA를 표시합니다. 표준 3VT보다 머리 쪽 단면입니다.','Piura et al. 2024/2025, Figure 4 · CC BY 4.0',arsa+'#Fig4',[2])]
+ },
+ {
+  views:['heart','orthogonal-4cv','low-sax','lvot','rvot'],stages:[2,3],
+  name:'심근 내 밝은 종괴 · Cardiac rhabdomyoma suspicion',
+  sign:'심실벽이나 중격에 경계가 비교적 뚜렷한 밝은 종괴가 하나 또는 여러 개 보입니다. 큰 종괴는 유입로·유출로를 좁히거나 심실 내 공간을 차지할 수 있습니다.',
+  next:'작은 유두근의 EIF와 구분하고 크기·위치·혈류 방해·리듬을 평가합니다. 횡문근종과 결절성경화증은 연관되지만 초음파 종괴만으로 둘을 확진하지 않으며 유전·다기관 평가가 필요합니다.',
+  source:pmc('PMC12780576'),sourceLabel:'Zhao et al. 2026 · 태아 횡문근종 36예',
+  rate:{kind:'횡문근종 증례군 내 다발성 병변',value:'25 / 36 (69.4%)',population:'중국 Gansu 단일기관, 2021.5–2023.12. 22–37주에 진단된 단태임신 36예. 복잡한 동반 기형 등을 제외한 집단이며 TSC 확률이 아닙니다.',url:pmc('PMC12780576'),label:'Zhao et al. 2026 · Results'},
+  figure:{url:rhabdo+'#f2',label:'Figure 2 · 두 태아의 다발성 심실 종괴; 개별 촬영 주수 미기재'},
+  photos:[photo('rhabdomyoma.webp','Figure 2 A/B: 서로 다른 태아에서 보이는 다발성 고에코 심실 종괴(흰 화살표). 원문의 내원 주수는 각각 27+2주·38+1주이나 개별 영상의 촬영 주수는 따로 명시되지 않았습니다.','Liu et al. 2026, Figure 2 · CC BY 4.0',rhabdo+'#f2',[])]
+ },
+ {
+  views:['heart','orthogonal-4cv'],stages:[2],
+  name:'유두근 부위 밝은 점 · Echogenic intracardiac focus (EIF)',
+  sign:'심실 유두근 부근의 작은 점이 뼈와 비슷하게 밝고 다른 각도에서도 확인됩니다. 심실을 차지하는 종괴와 달리 단독 EIF는 구조적 심장기형이 아닙니다.',
+  next:'다른 구조 이상·성장제한·표지자가 없는지 먼저 확인합니다. SMFM은 혈청 또는 cfDNA 선별 음성인 고립 EIF에 추가 심초음파·추적 초음파·출생 후 검사를 권하지 않습니다. 미선별 상태라면 염색체 선별 선택지를 상담합니다.',
+  source:'https://publications.smfm.org/publications/394-society-for-maternal-fetal-medicine-consult-series-57/',sourceLabel:'SMFM Consult #57 · 2025 재확인',
+  rate:{kind:'정상 핵형 분류군 내 고립 EIF 관찰률',value:'4,416 / 102,847 (4.29%)',population:'독일 단일 산전기관, 2000–2016, 14+0–21+6주. 출생 표현형 정상도 정상 핵형군에 포함한 후향 자료입니다. 이 수치는 EIF 태아의 다운증후군 확률이 아닙니다.',url:pmc('PMC7062549'),label:'Wrede et al. 2020 · Results'},
+  figure:{url:'https://hasekidergisi.com/articles/doi/haseki.galenos.2021.7841',label:'Guleroglu et al. 2022, Figure 1 · 태아 좌심실 EIF; 개별 촬영 주수 미기재'}
+ },
+ {
+  views:['rhythm'],stages:[2,3],
+  name:'조기 심방수축 뒤의 심실수축 · Conducted premature atrial contraction',
+  sign:'M-mode 또는 동시 심방·심실 도플러에서 예상보다 일찍 발생한 심방수축 뒤에 심실수축이 이어집니다. 다음 심방 주기가 재설정되면서 리듬이 불규칙해집니다.',
+  next:'심방과 심실을 함께 기록하여 차단된 PAC·PVC와 구분합니다. 빈도·반복 패턴·짧은 빈맥 구간·심기능을 확인하고 임상 위험에 맞춰 리듬을 추적합니다.',
+  source:tissue,sourceLabel:'Tutschek & Schmidt 2011 · 태아 조직 도플러 연구',
+  rate:{kind:'확인된 PAC 집단 내 동반 심장기형',value:'14 / 939 (1.5%)',population:'Amsterdam 2개 태아의학기관, 2007–2022. 확인된 PAC 전체 집단의 값이며 전도성 PAC만의 빈도가 아닙니다. 의뢰 전 알려진 심장기형 등은 제외했습니다.',url:'https://pubmed.ncbi.nlm.nih.gov/38030959/',label:'Bet et al. 2024 · PAC 코호트'},
+  figure:{url:tissue+'#uog9070-fig-0002',label:'Figure 2b · 전도성 PAC의 조기 심방 신호와 뒤따르는 심실 신호; 주수 미기재'}
+ },
+ {
+  views:['rhythm'],stages:[2,3],
+  name:'선행 심방수축 없는 조기 심실수축 · Premature ventricular contraction suspicion',
+  sign:'심방 간격은 규칙적인데 선행 심방수축 없이 심실이 일찍 수축하고, 이어 긴 휴지기가 나타날 수 있습니다. 심실 이단맥·삼단맥 패턴이 생길 수 있습니다.',
+  next:'한 박동만으로 판단하지 않고 M-mode·동시 도플러에서 심방과 심실의 관계를 반복 확인합니다. 지속되면 구조·기능·심근질환과 전기적 질환 가능성을 평가하며 초음파로 QT 간격을 직접 확진하지 않습니다.',
+  source:tissue,sourceLabel:'Tutschek & Schmidt 2011 · PVC의 조직 도플러·M-mode',
+  rate:{kind:'조기수축 도플러 연구의 분석군 구성',value:'심실 조기수축 6 / 14명',population:'부정맥으로 의뢰되어 고립성 조기수축 파형을 분석할 수 있었던 14명 중 PVC 6명, PAC 8명이었습니다. 전체 태아의 PVC 발생빈도는 이 분석으로 추정할 수 없습니다.',url:'https://pubmed.ncbi.nlm.nih.gov/33164296/',label:'Teramachi 등 · 태아 도플러 연구'},
+  figure:{url:tissue+'#uog9070-fig-0003',label:'Figure 3 · 같은 태아의 PVC: a/c 조직 도플러, b M-mode; 주수 미기재'}
+ }
+];

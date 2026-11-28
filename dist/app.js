@@ -1,4 +1,4 @@
-import {renderSignAtlas} from './sign-atlas.js?v=49';
+import {renderSignAtlas} from './sign-atlas.js?v=50';
 import {renderClinical} from './clinical-purpose.js?v=49';
 import {supplementSources} from './supplement-catalog.js?v=48';
 import {drawExtended} from './extended-diagrams.js?v=48';

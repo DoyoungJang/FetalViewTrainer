@@ -1,4 +1,4 @@
-import {renderSignAtlas} from './sign-atlas.js?v=49';
+import {renderSignAtlas} from './sign-atlas.js?v=50';
 import {renderClinical} from './clinical-purpose.js?v=49';
 import {modulesForTrimester,supplementSources} from './supplement-catalog.js?v=48';
 import {supplementPhotos} from './supplement-photos.js?v=48';

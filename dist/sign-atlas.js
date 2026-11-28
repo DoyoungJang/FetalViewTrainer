@@ -3,8 +3,12 @@ import heart from './signs-heart.js?v=49';
 import neuro from './signs-neuro.js?v=49';
 import body from './signs-body.js?v=49';
 import maternal from './signs-maternal.js?v=49';
+import additionalHeart from './signs-heart-additions.js?v=50';
+import additionalNeuro from './signs-neuro-additions.js?v=50';
+import additionalBody from './signs-body-additions.js?v=50';
+import additionalObstetric from './signs-obstetric-additions.js?v=50';
 
-export const atlas = [...neuro, ...heart, ...body, ...maternal];
+export const atlas = [...neuro, ...additionalNeuro, ...heart, ...additionalHeart, ...body, ...additionalBody, ...maternal, ...additionalObstetric];
 const byView = new Map();
 for (const record of atlas) {
   for (const view of record.views) {
