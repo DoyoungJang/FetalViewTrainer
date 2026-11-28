@@ -11,6 +11,7 @@ const pasRate = (value, comparison) => frequency('유착태반 확진군 내 관
 const tapsSource = pmc(7496878);
 const tapsFigure = pmc(7496878, 'uog21948-fig-0001');
 const tapsImages = 'https://doi.org/10.1515/jpm-2025-0384';
+const taps33 = 'https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2024.1504772/full#F1';
 const earlyStudy = 'https://doi.org/10.1002/uog.7663';
 const neckSource = pmc(12391094);
 const late = [2, 3];
@@ -32,7 +33,10 @@ export default [
     next:'수혈 전 위험군에서는 1.5 MoM을 초과하면 중등도 이상 빈혈 가능성을 평가합니다. 태동 중의 측정과 큰 입사각을 피하고 측정 이력과 수혈 여부를 함께 확인합니다.',
     source:pmc(13477193), sourceLabel:'Ochieng 등 · 동종면역성 태아 빈혈의 연속 도플러',
     rate:frequency('적혈구 동종면역에 의한 빈혈 위험군의 질환 구성','중등도 4 / 111명 · 중증 31 / 111명','태아 혈액으로 확인한 위험군에서의 빈혈 정도입니다. MCA-PSV 양성인 태아만을 대상으로 한 비율과 구분됩니다.','https://pubmed.ncbi.nlm.nih.gov/10620643/','Mari 등 · 전향 진단 연구'),
-    photos:[image('anemia-mca.jpg',[2],'20주 2일 MCA-PSV 43.49 cm/s(1.7 MoM). 세 측정 화면에서 수축기 최고점을 비교합니다.','Ochieng 등, 2026 · Fig. 2G–I 발췌',pmc(13477193,'F2'),cc('by'))]
+    photos:[
+      {...image('anemia-mca.jpg',[2],'20주 2일 MCA-PSV 43.49 cm/s(1.7 MoM). 세 측정 화면에서 수축기 최고점을 비교합니다.','Ochieng 등, 2026 · Fig. 2G–I 발췌',pmc(13477193,'F2'),cc('by')), views:['doppler:mca']},
+      {file:'cases/verified-obstetric-anemia-mca-33w3.webp',stages:[3],views:['doppler:mca'],caption:'33주 3일 TAPS 공혈아(F2)의 중대뇌동맥 펄스도플러. 수축기 최고속도는 화면에서 96.06 cm/s이고, 논문에서는 2.0 MoM으로 보고했습니다.',credit:'Zhang 등, 2025 · Fig. 1D 파형과 표본 위치 발췌',url:taps33,licenseUrl:cc('by')}
+    ]
   },
   {
     name:'작은 쌍태아 제대동맥의 지속적 이완기말 혈류 소실·역류 · Type II selective FGR',
@@ -41,7 +45,10 @@ export default [
     next:'태아 호흡이나 움직임이 없는 구간에서 낮은 벽필터로 확인합니다. 측정 시간을 늘려 주기적으로 순방향 혈류가 회복되는 III형과 구분합니다.',
     source:pmc(12087895), sourceLabel:'Mazer Zumaeta 등 · sFGR 제대동맥 도플러',
     rate:frequency('단일융모막 선택적 성장제한군의 II형','30 / 134임신','18–26주에 진단된 선택적 성장제한 임신에서 작은 태아의 제대동맥으로 분류한 결과입니다.','https://pubmed.ncbi.nlm.nih.gov/17542039/','Gratacós 등 · 원 분류 코호트'),
-    photos:[image('sfgr-ii.jpg',[],'제대동맥 파형에서 이완기말 혈류가 지속적으로 소실된 II형 증례입니다.','Mazer Zumaeta 등, 2022 · Fig. 2 원본',pmc(12087895,'F2'),cc('by-nc-nd'))]
+    photos:[
+      {...image('sfgr-ii.jpg',[],'제대동맥 파형에서 이완기말 혈류가 지속적으로 소실된 II형 증례입니다.','Mazer Zumaeta 등, 2022 · Fig. 2 원본',pmc(12087895,'F2'),cc('by-nc-nd')),views:['doppler:ua']},
+      {file:'cases/verified-obstetric-sfgr2-17w.webp',stages:[2],views:['doppler:ua'],caption:'17주 작은 쌍태아(A)의 제대동맥에서 각 심박의 이완기말 혈류가 기준선에 닿습니다. 이 검사에서는 II형 양상이었고 사흘 뒤 검사에서 간헐적 소실·역류가 확인되어 III형으로 재분류했습니다.',credit:'Ghosh 등, 2023 · Fig. 2 초음파 영역 발췌',url:'https://www.ijcriog.com/archive/article-full-text/100144Z08DG2023#f2',licenseUrl:cc('by')}
+    ]
   },
   {
     name:'제왕절개 흉터에 착상한 임신낭 · Cesarean scar pregnancy',
@@ -51,8 +58,8 @@ export default [
     source:'https://doi.org/10.1002/uog.27604', sourceLabel:'Verberkt 등 · 1분기 제왕절개 흉터임신 표준 초음파 평가',
     rate:frequency('보고된 임신 단위 빈도','약 1,800–2,216임신당 1건','표준 검사법 논문에서 인용한 서로 다른 연구의 추정 범위입니다. 개인의 흉터임신 재발 위험과는 다릅니다.','https://doi.org/10.1002/uog.27604','Verberkt 등 · 표준 획득법 및 문헌 빈도'),
     figure:{url:'https://obgyn.onlinelibrary.wiley.com/doi/full/10.1002/uog.27604#uog27604-fig-0001',label:'Fig. 1a–b · 질식 시상면과 횡단면에서 본 흉터 착상'},
-    showCaseAcrossStages:true,
-    photos:[{file:'cases/inline-scar-pregnancy.jpg',stages:[1],caption:'6주 질식 시상면. 임신낭(GS)이 자궁 하부 전벽의 흉터에 있습니다. 비어 있는 자궁강(E)과 자궁경관(Cx)을 따라가면 흰 화살표가 가리키는 얇은 근층(2 mm)이 보입니다.',credit:'Kutlešić 등, 2020 · Fig. 1',url:pmc(7598584,'medicina-56-00496-f001'),licenseUrl:cc('by')}]
+
+    photos:[{file:'cases/inline-scar-pregnancy.jpg',stages:[1],views:['placenta','cervix'],caption:'6주 질식 자궁 시상면. 자궁 하부 전벽의 흉터에 임신낭(GS)이 있습니다. 자궁강(E)과 자궁경관(Cx)을 따라가면 흰 화살표가 가리키는 얇은 근층(2 mm)이 보입니다.',credit:'Kutlešić 등, 2020 · Fig. 1',url:pmc(7598584,'medicina-56-00496-f001'),licenseUrl:cc('by')}]
   },
   {
     name:'지속성 우측 제대정맥 · Persistent right umbilical vein (PRUV)',
@@ -116,8 +123,11 @@ export default [
     source:tapsSource, sourceLabel:'Tollenaar 등 · TAPS 단일융모막 쌍태 코호트',
     rate:frequency('TAPS 진단군 내 소견 빈도','40 / 91임신 (44%)','자연발생 및 레이저 치료 후 발생한 TAPS를 포함하는 산전 진단군입니다.',tapsSource,'Tollenaar 등 · 태반 분석'),
     figure:{url:tapsFigure,label:'Fig. 1a · 두 태반 영역의 에코 비교'},
-    showCaseAcrossStages:true,
-    photos:[{file:'cases/inline-taps-placenta-20w.jpg',stages:[2],caption:'20주 0일. 뒤쪽의 공혈아 태반은 두껍고 밝고, 앞쪽의 수혈아 태반은 얇고 어둡습니다. 같은 단면에서 두 영역의 두께와 에코를 비교하세요.',credit:'Klaritsch, 2026 · Fig. 5 왼쪽 패널 발췌',url:tapsImages,licenseUrl:cc('by')}]
+
+    photos:[
+      {file:'cases/inline-taps-placenta-20w.jpg',stages:[2],views:['placenta'],caption:'20주 0일 태반 실질 비교 단면. 뒤쪽 공혈아 영역은 두껍고 밝고 앞쪽 수혈아 영역은 얇고 어둡습니다. 원문에는 모체 기준 탐촉자 방향이 표시되지 않았습니다.',credit:'Klaritsch, 2026 · Fig. 5 왼쪽 패널 발췌',url:tapsImages,licenseUrl:cc('by')},
+      {file:'cases/verified-obstetric-taps-placenta-32w3.webp',stages:[3],views:['placenta'],caption:'32주 3일 단일융모막 쌍태의 태반 실질 비교 단면. 오른쪽 공혈아 영역(D)이 왼쪽 수혈아 영역(R)보다 두껍고 밝습니다. 원문에는 모체 기준 탐촉자 방향이 표시되지 않았습니다.',credit:'Bae 등, 2016 · Fig. 1, 바깥 여백 제거',url:pmc(5120076,'F1'),licenseUrl:cc('by-nc','3.0')}
+    ]
   },
   {
     name:'TAPS 수혈아의 별이 빛나는 하늘 모양 간 · Starry-sky liver',
@@ -127,8 +137,11 @@ export default [
     source:tapsSource, sourceLabel:'Tollenaar 등 · 수혈아 간 영상 분석',
     rate:frequency('간 영상을 평가할 수 있었던 TAPS 수혈아','53 / 80명 (66%)','TAPS 91임신 중 간 기록이 누락되거나 판독이 어려운 11건은 이 분석에서 제외했습니다.',tapsSource,'Tollenaar 등 · 간 소견 분석'),
     figure:{url:tapsFigure,label:'Fig. 1c · 수혈아의 간과 문맥 분지'},
-    showCaseAcrossStages:true,
-    photos:[{file:'cases/inline-taps-liver-19w.jpg',stages:[2],caption:'19주 0일 수혈아 복부 횡단면. 어두운 간 실질에 문맥 가지의 벽이 밝게 드러나 별이 흩어진 듯 보입니다.',credit:'Klaritsch, 2026 · Fig. 5 오른쪽 패널 발췌',url:tapsImages,licenseUrl:cc('by')}]
+
+    photos:[
+      {file:'cases/inline-taps-liver-19w.jpg',stages:[2],views:['abdomen'],caption:'19주 0일 수혈아 복부 횡단면. 어두운 간 실질에 문맥 가지의 벽이 밝게 드러나 별이 흩어진 듯 보입니다.',credit:'Klaritsch, 2026 · Fig. 5 오른쪽 패널 발췌',url:tapsImages,licenseUrl:cc('by')},
+      {file:'cases/verified-obstetric-taps-liver-33w3.webp',stages:[3],views:['abdomen'],caption:'33주 3일 수혈아(F1)의 복부둘레 측정 횡단면. 간 실질에서 밝은 문맥 가지가 두드러집니다. 촬영 주수는 원본 상단의 GA 표기를 따랐습니다.',credit:'Zhang 등, 2025 · Fig. 1C의 복부 단면 발췌',url:taps33,licenseUrl:cc('by')}
+    ]
   },
   {
     name:'작은 쌍태아 제대동맥의 간헐적 이완기말 혈류 소실·역류 · Type III selective FGR',
@@ -138,8 +151,11 @@ export default [
     source:pmc(12087895), sourceLabel:'Mazer Zumaeta 등 · sFGR 분류 및 도플러 증례',
     rate:frequency('단일융모막 선택적 성장제한군의 III형','65 / 134임신','18–26주에 진단된 선택적 성장제한 임신을 분류한 연구입니다. 일반 쌍태임신의 비율과 구분됩니다.','https://doi.org/10.1002/uog.4046','Gratacós 등 · 원 분류 코호트'),
     figure:{url:pmc(12087895,'F3'),label:'Fig. 3 · 작은 태아의 제대동맥 펄스도플러'},
-    showCaseAcrossStages:true,
-    photos:[{file:'cases/inline-sfgr-iii.jpg',stages:[2],caption:'17주 3일, 작은 쌍태아(A)의 제대동맥 펄스도플러입니다. 여러 심박을 따라가며 이완기말 혈류가 순방향인 구간과 소실되거나 역류하는 구간이 교대하는지 보세요.',credit:'Ghosh 등, 2023 · Fig. 3',url:'https://www.ijcriog.com/archive/article-full-text/100144Z08DG2023#f3',licenseUrl:cc('by')}]
+
+    photos:[
+      {file:'cases/inline-sfgr-iii.jpg',stages:[2],views:['doppler:ua'],caption:'17주 3일, 작은 쌍태아(A)의 제대동맥 펄스도플러입니다. 여러 심박을 따라가며 이완기말 혈류가 순방향인 구간과 소실되거나 역류하는 구간이 교대하는지 보세요.',credit:'Ghosh 등, 2023 · Fig. 3',url:'https://www.ijcriog.com/archive/article-full-text/100144Z08DG2023#f3',licenseUrl:cc('by')},
+      {file:'cases/verified-obstetric-sfgr3-33w5.webp',stages:[3],views:['doppler:ua'],caption:'33주 5일 작은 쌍태아의 제대동맥 펄스도플러. 이완기말 혈류가 기준선까지 사라졌다가 다음 주기들에서 다시 나타납니다. 촬영 주수는 원본 상단의 GA 표기를 따랐습니다.',credit:'Santhanam 등, 2022 · Fig. 3, 제대동맥과 파형 영역 발췌',url:'https://www.intechopen.com/chapters/84640#F3',licenseUrl:cc('by','3.0')}
+    ]
   },
   {
     name:'태반 아래 자궁근층 얇아짐 · Myometrial thinning in PAS',
@@ -221,7 +237,7 @@ export default [
     source:earlyStudy, sourceLabel:'Kagan 등 · 1분기 도플러 및 선별검사 코호트',
     rate:frequency('11–13주대 선별검사군의 정맥관 a파 역류','정배수체 622 / 19,614 (3.2%) · 21번 삼염색체 81 / 122 (66.4%)','핵형이 확인된 각 집단에서 역류가 관찰된 비율입니다.',earlyStudy,'Kagan 등 · 표 1'),
     figure:{url:'https://www.jcog.com.tr/pdf/?pdf=2ff0bba668fca9f490786f6f336f8d43',label:'Yılmaz Baran 등 · Fig. 2, 21번 삼염색체 태아의 정맥관 역류 파형'},
-    showCaseAcrossStages:true,
-    photos:[{file:'cases/inline-dv-reversed-12w.png',stages:[1],caption:'12주 정맥관 펄스도플러. 왼쪽 파형에서 S파와 D파는 기준선 위에 있고 심방 수축기의 a파는 기준선 아래로 내려갑니다. 원문에서 21번 삼염색체가 확인된 증례입니다.',credit:'Murta 등, 2001 · Fig. 1 초음파 영역 발췌',url:'https://www.scielo.br/j/rbgo/a/Z6RxTjR6sGxGJpzv8BSsZ6J/?format=pdf#page=4',licenseUrl:cc('by-nc')}]
+
+    photos:[{file:'cases/inline-dv-reversed-12w.png',stages:[1],views:['doppler:dv'],caption:'12주 정맥관 펄스도플러. 왼쪽 파형에서 S파와 D파는 기준선 위에 있고 심방 수축기의 a파는 기준선 아래로 내려갑니다. 원문에서 21번 삼염색체가 확인된 증례입니다.',credit:'Murta 등, 2001 · Fig. 1 초음파 영역 발췌',url:'https://www.scielo.br/j/rbgo/a/Z6RxTjR6sGxGJpzv8BSsZ6J/?format=pdf#page=4',licenseUrl:cc('by-nc')}]
   }
 ];

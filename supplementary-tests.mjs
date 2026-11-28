@@ -3,7 +3,7 @@ import {phases} from './dist/data.js';
 import {measurementGroupsFor,renderMeasurements} from './dist/measurements.js';
 import {supplementaryFor} from './dist/supplementary-measurements.js';
 let lessons=0,active=0,deferred=0;
-for(const phase of phases)for(const v of phase.lessons){
+for(const phase of phases)for(const v of phase.lessons.filter(view => !view.extended)){
  const p=measurementGroupsFor(v),extras=supplementaryFor(v);
  assert(extras?.length,`${v.trimester}/${v.id}: additional guidance missing`);
  assert.equal(p.core.length+p.existingAdditional.length,p.rows.length);

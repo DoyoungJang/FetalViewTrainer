@@ -42,7 +42,9 @@ export default [
   next:'판막의 열림·닫힘과 부착 높이를 여러 단면에서 확인합니다. dropout과 구분하며, 부분형은 두 유입 혈류가 분리될 수 있습니다.',stages:[2,3],
   source:isuog+'abnormal-4-chamber-view/septal-defects/atrioventricular-septal-defect.html',sourceLabel:'ISUOG VISUOG · AVSD / Diagnosis',
   rate:birthRate('AVSD','6.3/10,000 (95% CI 6.1–6.6)'),
-  photos:[{file:'cases/heart-pmc6207888-fig2.jpg',caption:'27주 2일, 완전형 AVSD 쌍태아의 4CV. a·c: 중격 결손, b·d: 방실판막 역류. c의 결손 사이 dropout은 하나의 큰 구멍처럼 보이는 인공물입니다.',credit:'Ling & Dayan 2018, Figure 2 · CC BY (원문 표기)',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC6207888/#fig2',licenseUrl:'https://pmc.ncbi.nlm.nih.gov/articles/PMC6207888/#clp_a',stages:[2]}]
+  photos:[{file:'cases/verified-avsd-4cv-30w6.jpg',stages:[3],views:['heart'],lessonIds:['4ch','4ch-ed'],
+    caption:'30주 6일, 이완기 사강단면. 실제 STIC 초음파 볼륨에서 재구성한 색도플러로 공통 방실판막을 지나는 H자 유입이 보입니다. 이완기 내의 세부 시점은 미보고입니다.',
+    credit:'Malho et al. 2024, Fig. 2A · CC BY 4.0',url:'https://doi.org/10.36660/abc.20230580i',licenseUrl:by4}, {file:'cases/heart-pmc6207888-fig2.jpg',caption:'27주 2일, 완전형 AVSD 쌍태아의 4CV. a·c: 중격 결손, b·d: 방실판막 역류. c의 결손 사이 dropout은 하나의 큰 구멍처럼 보이는 인공물입니다.',credit:'Ling & Dayan 2018, Figure 2 · CC BY (원문 표기)',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC6207888/#fig2',licenseUrl:'https://pmc.ncbi.nlm.nih.gov/articles/PMC6207888/#clp_a',stages:[2]}]
  },
  {
   views:['heart'],name:'초기 방실중격 결손 의심 · Early AVSD suspicion',

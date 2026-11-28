@@ -70,8 +70,14 @@ main{max-width:1840px;padding:22px 28px}.intro{margin-bottom:16px}.intro h1{font
 .sign-photo img { display:block; width:100%; height:auto; max-height:350px; object-fit:contain; background:#111b21; border-radius:6px; }
 .sign-photo figcaption { font-size:13px; padding:8px 0 2px; }
 .sign-photo small { display:block; color:#4e6970; margin-top:4px; }
-.sign-comparison, .sign-other, .supplement-signs { margin:14px 0; }
+.sign-other, .supplement-signs { margin:14px 0; }
 .sign-sources { border-top:1px solid #e3ebec; padding-top:10px; margin-top:12px; }
 .sign-atlas summary, .supplement-signs > summary { cursor:pointer; color:#1c6265; font-weight:600; font-size:14px; }
 .supplement-signs { padding:14px; border:1px solid #cddfe0; border-radius:8px; }
 @media(max-width:600px){ .sign-card { padding:12px; } }
+
+.sign-panel-crop { position:relative; overflow:hidden; margin:auto; max-width:100%; width:min(100%, 36rem); background:#111b21; border-radius:6px; }
+.sign-panel-crop img { position:absolute; top:0; left:0; width:var(--panel-width); height:auto; max-width:none; max-height:none; border-radius:0; transform:translate(var(--panel-x),var(--panel-y)); }
+.sign-doppler-cases h5 { margin:1rem 0 0; font-size:1rem; }
+
+.case-waveform-button { margin:.65rem 0; padding:.5rem .8rem; color:var(--ink,#17383b); background:#eef6f4; border:1px solid #c4dcd7; border-radius:.4rem; cursor:pointer; }

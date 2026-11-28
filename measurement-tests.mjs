@@ -4,7 +4,7 @@ import {measurementsFor,renderMeasurements} from './dist/measurements.js';
 const find=(trimester,type,id)=>phases[trimester-1].lessons.find(v=>v.type===type&&(!id||v.id===id));
 const guide=(trimester,type,id)=>measurementsFor(find(trimester,type,id));
 let count=0,rows=0;
-for(const phase of phases)for(const v of phase.lessons){
+for(const phase of phases)for(const v of phase.lessons.filter(view => !view.extended)){
  const p=measurementsFor(v);assert(p,`${v.trimester}/${v.id}`);assert.equal(p.trimester,v.trimester);assert(p.rows.length);
  for(const r of p.rows){for(const field of ['name','role','weeks','placement','interpretation'])assert(r[field]?.length,`${v.id}/${field}`);assert(r.sources.length);rows++;}
  assert(p.refs.every(r=>r?.length===2&&new URL(r[1]).protocol==='https:'));

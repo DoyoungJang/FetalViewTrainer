@@ -5,17 +5,30 @@ const by4 = 'https://creativecommons.org/licenses/by/4.0/';
 const nc4 = 'https://creativecommons.org/licenses/by-nc/4.0/';
 const nd4 = 'https://creativecommons.org/licenses/by-nc-nd/4.0/';
 const smfm57 = 'https://doi.org/10.1016/j.ajog.2021.06.079';
+const teachingCase = {url:'https://thefetus.net/', sourceLinkLabel:'증례 제공처', licenseUrl:'https://thefetus.net/'};
+const cpcCredit = '© 2001 Fernando Heredia · Heredia, Quiroz & Henríquez, Trisomy 18 (2002)';
+const arachnoidCredit = '© 2014 Mayank Chowdhury · Suprasellar arachnoid cyst';
+const reprint = 'Reprinted with permission from TheFetus.net';
+const suprasellarSagittal = {
+  ...teachingCase, file:'cases/verified-neuro-arachnoid-38w-sagittal.jpg', stages:[3],
+  caption:'38주 뇌 시상면. 두개저 안장위 공간에서 둥근 낭종의 앞뒤 윤곽을 볼 수 있습니다. 출생 후에도 같은 병변을 확인했습니다.',
+  credit:arachnoidCredit+' · Image 5 · '+reprint
+};
 
 export default [
   {
-    views:['ventricle','head','brain-coronal'], stages:[2,3],
+    views:['ventricle','head','brain-coronal','brain-sagittal'], stages:[2,3],
     name:'맥락얼기 안의 낭성 공간 · Choroid plexus cyst (CPC)',
-    showCaseAcrossStages:true,
+
     sign:'밝은 맥락얼기 내부에 경계가 뚜렷한 검은 낭성 공간이 보입니다. 뇌실 자체가 넓어진 것과 구별합니다.',
     next:'다른 구조 이상과 이전 염색체 선별 결과를 확인합니다. 고립성 CPC이고 혈청 또는 cfDNA 선별이 저위험이면 SMFM은 추가 염색체 평가를 권하지 않습니다. CPC 자체가 뇌조직 결손이나 18삼염색체 확진은 아닙니다.',
     source:smfm57, sourceLabel:'SMFM Consult #57 · CPC 해석',
     rate:{kind:'검사군 내 소견 관찰률',value:'10 / 1,024 (약 1.0%)',population:'인도 단일 태아의학센터, 2016.4–2017.3, 11–20주 비선택 초음파 검사 1,024건. 출생 유병률이나 염색체 이상 확률이 아닙니다.',url:pmc('PMC6133789'),label:'Shah, 2018 · 전향 관찰연구'},
-    photos:[{file:'cases/inline-neuro-cpc-24w.png',caption:'24주 축상 초음파: 오른쪽 맥락얼기의 검은 낭성 공간(원문의 빨간 원), 계측 5.1 × 6.7 mm. 17p 전체 삼염색체가 동반된 증례이며 고립성 CPC의 위험을 대표하지 않습니다.',credit:'Li et al. 2021, Figure 1 · CC BY 4.0 · 상단 정보 줄을 제외한 초음파 영역 추출, 병변 픽셀 변경 없음',url:pmc('PMC7843288','jcla23582-fig-0001'),licenseUrl:by4,stages:[2]}],
+    photos:[
+      {file:'cases/inline-neuro-cpc-24w.png', views:['ventricle'], stages:[2], caption:'24주 측뇌실 축상면. 빨간 원 안의 오른쪽 맥락얼기 낭종은 5.1 × 6.7 mm입니다. 이 태아에서는 17p 전체 삼염색체가 동반되었습니다.',credit:'Li et al. 2021, Figure 1 · CC BY 4.0 · 상단 정보 줄을 제외한 초음파 영역 추출',url:pmc('PMC7843288','jcla23582-fig-0001'),licenseUrl:by4},
+      {...teachingCase, file:'cases/verified-neuro-cpc-36w-axial.jpg', views:['ventricle'], stages:[3], caption:'36주 측뇌실 축상면. 밝은 맥락얼기 안에 둥근 무에코 공간이 남아 있습니다. 이 태아에서는 출산 후 18삼염색체가 확인되었습니다.',credit:cpcCredit+' · Figure 6 · '+reprint},
+      {...teachingCase, file:'cases/verified-neuro-cpc-36w-sagittal.jpg', views:['brain-sagittal'], stages:[3], caption:'36주 측뇌실을 지나는 시상면. 맥락얼기를 따라가면 내부의 둥근 낭종이 보입니다. 18삼염색체가 동반된 증례입니다.',credit:cpcCredit+' · Figure 7 · '+reprint}
+    ],
     figure:{url:pmc('PMC6398754','F1'),label:'Figure 1A–B · 18주 축상면, 큰 양측 CPC. 18삼염색체가 확인된 특정 증례이며 모든 CPC를 대표하지 않음'}
   },
   {
@@ -94,12 +107,18 @@ export default [
   {
     views:['head','ventricle','brain-coronal','brain-sagittal','posterior-fossa'], stages:[2,3],
     name:'뇌 밖에서 누르는 무혈류 낭종 · Fetal arachnoid cyst',
-    showCaseAcrossStages:true,
+
     sign:'뇌실 바깥의 경계가 분명한 액체 공간이 뇌조직을 밀거나 압박합니다. 내부 색도플러 혈류는 보이지 않습니다.',
     next:'혈류 설정을 조절해 혈관기형을 배제하고 뇌실 연결·뇌조직 소실 여부를 확인합니다. 신경초음파·MRI와 추적으로 공뇌증, 후두와 액체 공간 및 동반 뇌량 이상을 구별합니다.',
     source:pmc('PMC12168088'), sourceLabel:'Hong et al., 2025 · 한국 다기관 거미막낭종 연구',
     rate:{kind:'산전 의심 질환군 내 동반 CNS 이상률',value:'11 / 37 (29.7%)',population:'한국 16개 대학병원, 2010–2019, 뇌 밖의 동반 기형이 없는 산전 거미막낭종 의심 37태아. 일부 출생 후 진단이 달라졌으며 일반 유병률이나 모든 확진 낭종의 위험률이 아닙니다.',url:pmc('PMC12168088'),label:'Hong et al., 2025 · Results'},
-    photos:[{file:'cases/inline-neuro-arachnoid-24w.jpg',caption:'24주 산전 축상 초음파: 경계가 분명한 무에코 낭성 공간의 직경 계측(원문 15.1 mm). 이 증례에서는 뚜렷한 주변 압박이 없었고, 출생 후 영상에서 거미막낭종을 확인했습니다.',credit:'Abdelmoula et al. 2025, Figure 2 · CC BY-NC-ND 4.0 · 단일 초음파 패널 원본, 변경 없음',url:pmc('PMC11930672','fig0002'),licenseUrl:nd4,stages:[2]}],
+    photos:[
+      {file:'cases/inline-neuro-arachnoid-24w.jpg', views:['head'], stages:[2],caption:'24주 머리 축상면. 캘리퍼 사이의 경계가 뚜렷한 무에코 낭종은 15.1 mm입니다. 이 증례에서는 주변 압박이 뚜렷하지 않았으며 출생 후 영상에서 거미막낭종을 확인했습니다.',credit:'Abdelmoula et al. 2025, Figure 2 · CC BY-NC-ND 4.0 · 단일 초음파 원본',url:pmc('PMC11930672','fig0002'),licenseUrl:nd4},
+      {file:'cases/verified-neuro-arachnoid-ventricle-third.jpg', views:['ventricle'], stages:[3],caption:'3분기 측뇌실 축상면. 노란 별표가 대뇌 반구 사이의 거미막낭종이며, 빨간 화살표는 확장된 측뇌실 후두각입니다. 29주 발견 후 32주에 의뢰된 아이카디증후군 증례로, 그림의 정확한 촬영일은 따로 보고되지 않았습니다.',credit:'Bannour et al. 2026, Cureus, Figure 2 · CC BY 4.0 · 단일 초음파 원본',url:'https://doi.org/10.7759/cureus.101877',licenseUrl:by4},
+      {...teachingCase, file:'cases/verified-neuro-arachnoid-38w-coronal.jpg', views:['brain-coronal'], stages:[3],caption:'38주 뇌 관상면. 정중선 아래쪽의 검은 공간이 안장위 거미막낭종입니다. 출생 후에도 같은 병변을 확인했습니다.',credit:arachnoidCredit+' · Image 3 · '+reprint},
+      {...suprasellarSagittal, views:['brain-sagittal']},
+      {...suprasellarSagittal, views:['head'], directions:['sagittal']}
+    ],
     figure:{url:pmc('PMC11180026','Fig1'),label:'Figure 1c · 31+1주 초음파, 약 5 cm의 큰 거미막낭종과 주변 압박; a·b·d·e는 MRI'}
   },
   {

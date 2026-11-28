@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import {readFile, readdir} from 'node:fs/promises';
-import {atlas, renderSignAtlas} from './dist/sign-atlas.js';
+import {atlas, renderSignAtlas, matchingPhotos, renderDopplerCases} from './dist/sign-atlas.js';
 import {clinicalCatalog, clinicalFor} from './dist/clinical-purpose.js';
+import {verifiedPanels} from './dist/sign-photo-planes.js';
+import {directionsFor} from './dist/view-directions.js';
 import {phases} from './dist/data.js';
 import {supplementModules} from './dist/supplement-catalog.js';
 
@@ -43,7 +45,8 @@ for (const file of await readdir('dist/cases')) assert(imageFiles.has('cases/' +
 
 const standards = phases.flatMap(p => p.lessons);
 const supplements = supplementModules.flatMap(module => module.trimesters.map(trimester => ({...module, trimester, clinicalModule:true})));
-const inlineCasesSeen = new Set();
+const displayedFiles = new Set();
+const stagesWithPanels = new Map();
 for (const view of [...standards, ...supplements]) {
   const clinical = clinicalFor(view);
   const records = atlas.filter(record => record.views.includes(clinical.key));
@@ -56,23 +59,68 @@ for (const view of [...standards, ...supplements]) {
   const primaryCards = html.split('<details class="sign-other">')[0];
   for (const record of current) {
     assert(primaryCards.includes(record.name.replaceAll('&', '&amp;')), 'Missing active sign: ' + record.name);
-    if (!record.showCaseAcrossStages) continue;
-    const card = primaryCards.split('<article class="sign-card"').slice(1)
-      .find(section => section.includes('<h4>' + record.name + '</h4>')).split('</article>')[0];
-    const visible = card.split('<details')[0];
-    const eligible = record.photos.filter(photo => !photo.views || photo.views.includes(clinical.key));
-    const sameStage = eligible.find(photo => photo.stages.includes(view.trimester));
-    const example = sameStage || eligible[0];
-    for (const photo of record.photos.filter(photo => !eligible.includes(photo))) assert(!card.includes(photo.file), record.name);
-    assert(visible.includes('src="' + example.file + '"'), 'Case photo hidden: ' + record.name);
-    assert.equal(visible.includes('비교 사진 · '), !sameStage, record.name);
-    assert.equal(card.split('src="' + example.file + '"').length, 2, record.name);
-    inlineCasesSeen.add(record.name);
+  }
+  for (const direction of new Set(['standard', ...directionsFor(view).map(option => option.id)])) {
+    const selection = {...view, direction};
+    const rendered = renderSignAtlas(selection);
+    assert(!rendered.includes('비교 사진') && !rendered.includes('class="sign-comparison"'), view.id);
+    const actual = [...rendered.matchAll(/<img src="([^"]+)"/g)].map(match => match[1]).sort();
+    const expected = [];
+    for (const record of current) {
+      for (const photo of matchingPhotos(record, selection, clinical.key)) {
+        assert.deepEqual(photo.stages, [view.trimester], photo.file);
+        const renalEquivalent = ['kidneys','kidneysag','kidneycor'].includes(clinical.key) &&
+          photo.views.includes(({axial:'kidneys',sagittal:'kidneysag',coronal:'kidneycor'})[direction]) &&
+          (photo.directions || ['standard']).includes('standard');
+        assert(renalEquivalent || (photo.views.includes(clinical.key) && (photo.directions || ['standard']).includes(direction)), photo.file);
+        expected.push(photo.file);
+        displayedFiles.add(photo.file);
+        if (!stagesWithPanels.has(record)) stagesWithPanels.set(record, new Set());
+        stagesWithPanels.get(record).add(view.trimester);
+      }
+    }
+    assert.deepEqual(actual, expected.sort(), view.id + '/' + direction);
   }
   const other = records.filter(record => !current.includes(record));
   if (other.length) assert(html.includes('다른 분기에서 평가하는 소견 (' + other.length + ')'), view.id);
 }
-assert.equal(inlineCasesSeen.size, 14, 'Expected an inline ultrasound for each of the fourteen formerly link-only findings');
+for (const record of atlas) {
+  for (const original of record.photos || []) {
+    for (const photo of verifiedPanels(record, original)) {
+      assert(photo.views.length && photo.views.every(key => clinicalCatalog[key] || key.startsWith('doppler:')), photo.file);
+      if (photo.crop) {
+        assert(photo.size?.length === 2 && photo.size.every(n => n > 0), photo.file);
+        const [x,y,w,h] = photo.crop;
+        assert(x>=0 && y>=0 && w>0 && h>0 && x+w<1.00001 && y+h<1.00001, photo.file);
+      }
+    }
+  }
+}
+const example = (type, trimester, options={}) => renderSignAtlas({...standards.find(v => v.type===type && v.trimester===trimester), ...options});
+assert.match(example('cerebellum',2), /18주. Fig. 1A 오른쪽 후두와/);
+assert(!example('cerebellum',2).includes('18주. Fig. 1A 왼쪽'));
+assert(!example('ventricle',2,{direction:'sagittal'}).includes('inline-neuro-cpc-24w'));
+assert(!example('nt',1).includes('inline-dv-reversed-12w'));
+assert(renderDopplerCases('dv',1).includes('inline-dv-reversed-12w'));
+assert(!renderDopplerCases('ua',1).includes('inline-dv-reversed-12w'));
+assert(!renderDopplerCases('dv',3).includes('inline-dv-reversed-12w'));
+assert(!example('lvot',2,{id:'lvot-ed'}).includes('inline-heart-as-lvot'));
+assert(!example('threev',2).includes('inline-heart-paivs-3vt'));
+assert(example('kidneys',3,{direction:'coronal'}).includes('verified-hydronephrosis-34w-coronal.webp'));
+assert(!example('kidneys',3,{direction:'coronal'}).includes('verified-hydronephrosis-34w-axial.webp'));
+assert(displayedFiles.size > 50, 'Previously verified same-plane cases should remain visible.');
+for (const record of atlas.filter(r => r.photos?.some(p => p.file.includes('/inline-')))) {
+  for (const trimester of record.stages) {
+    const hasPlane = stagesWithPanels.get(record)?.has(trimester);
+    const hasWaveform = ['ua','mca','dv'].some(key => matchingPhotos(record, {trimester}, 'doppler:' + key).length);
+    if (!hasPlane && !hasWaveform) {
+      const source = record.stageFigures?.[trimester];
+      assert(source?.url && source.label, record.name + ' needs a source for trimester ' + trimester);
+      assert((trimester === 2 && record.name.includes('Conducted premature atrial')) ||
+        (trimester === 3 && record.name.includes('Intravesical ureterocele')), record.name);
+    }
+  }
+}
 const covered = new Set(atlas.flatMap(record => record.views));
 assert.deepEqual([...covered].sort(), Object.keys(clinicalCatalog).sort());
 const withFigures = atlas.filter(record => record.photos?.length || record.figure).length;

@@ -1,9 +1,9 @@
-import {renderSignAtlas} from './sign-atlas.js?v=51';
+import {renderSignAtlas} from './sign-atlas.js?v=52';
 import {renderClinical} from './clinical-purpose.js?v=49';
 import {supplementSources} from './supplement-catalog.js?v=48';
 import {drawExtended} from './extended-diagrams.js?v=48';
 import {directionsFor,renderDirections} from './view-directions.js?v=48';
-import {renderMeasurements} from './measurements.js?v=48';
+import {renderMeasurements} from './measurements.js?v=52';
 import {renderAcquisition} from './acquisition.js?v=48';
 import {finishDiagram} from './diagram-labels.js?v=48';
 import {renderAnatomy} from './anatomy.js?v=48';
@@ -21,6 +21,27 @@ const guidePanels={clinical:'clinicalPanel',sign:'signPanel',anatomy:'anatomyPan
 function setMode(m){if(!guideTabs.includes(m))return;mode=m;$('#criteria').hidden=m==='quiz';for(const key of guideTabs){const active=key===m,b=$('#'+key+'Tab');b.classList.toggle('selected',active);b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;$('#'+guidePanels[key]).hidden=!active;}}
 function tabKeys(event,keys,current,select){let next=keys.indexOf(current);if(event.key==='ArrowRight')next=(next+1)%keys.length;else if(event.key==='ArrowLeft')next=(next+keys.length-1)%keys.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=keys.length-1;else return;event.preventDefault();select(keys[next]);$('#'+keys[next]+'Tab').focus();}
 for(const key of guideTabs){$('#'+key+'Tab').onclick=()=>setMode(key);$('#'+key+'Tab').onkeydown=e=>tabKeys(e,guideTabs,mode,setMode);}
+function openCaseWaveform(event) {
+  const button = event.target.closest('[data-case-doppler]');
+  if (!button) return;
+  const protocol = button.dataset.caseDoppler;
+  const preferred = {dv:'nt', ua:'cord', mca:'head'}[protocol];
+  if (!preferred) return;
+  $('#standardLearningButton').click();
+  if (!$('#case-doppler-' + protocol)) {
+    const destination = phases[phase].lessons.findIndex(lesson => lesson.type === preferred);
+    if (destination < 0) return;
+    index = destination;
+    render();
+  }
+  setMode('measurement');
+  const section = $('#case-doppler-' + protocol);
+  if (!section) return;
+  section.open = true;
+  (section.querySelector('.sign-doppler-cases') || section).scrollIntoView({block:'start'});
+}
+$('#learningGuide').onclick = openCaseWaveform;
+$('#supplementDetail').onclick = openCaseWaveform;
 function setReference(m){referenceMode=m;for(const key of ['ultrasound','schematic']){const active=key===m,b=$('#'+key+'Tab');b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;b.classList.toggle('selected',active);$('#'+(key==='ultrasound'?'ultrasoundReference':'schematicDetails')).hidden=!active;}}
 for(const key of ['ultrasound','schematic']){$('#'+key+'Tab').onclick=()=>setReference(key);$('#'+key+'Tab').onkeydown=e=>tabKeys(e,['ultrasound','schematic'],referenceMode,setReference);}
 $('#lessonSelect').onchange=e=>{const next=Number(e.target.value);if(Number.isInteger(next)&&next>=0&&next<phases[phase].lessons.length){index=next;render();}};

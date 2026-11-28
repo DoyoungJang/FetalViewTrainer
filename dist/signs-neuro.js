@@ -234,7 +234,11 @@ export default [
     sign:'구개의 밝은 선이 끊어지거나 비강과 구강이 비정상적으로 연결되어 보입니다. 틈을 지나는 유체 흐름이 보조 단서가 될 수 있습니다.',
     next:'입술·치조궁·경구개·연구개를 구분해 평가합니다. 그림자와 비스듬한 단면은 가짜 결손을 만들며 색도플러 흐름 부재만으로 구개열을 배제할 수 없습니다.',
     stages:[2,3],source:pmc('PMC5207358'),sourceLabel:'Lee et al. 2017 · 구개열 감별 / Figure 1',
-    rate:{kind:'생존 출생 수 기준 총 유병률',value:'입술열 없는 구개열: 10,000명당 6.4예',population:cdcPopulation+' 그림의 구순구개열과 다른 분류.',url:cdc2026,label:'CDC / NBDPN 2026 · 보충표 p.13'},photos:[cleftPalate]
+    rate:{kind:'생존 출생 수 기준 총 유병률',value:'입술열 없는 구개열: 10,000명당 6.4예',population:cdcPopulation+' 그림의 구순구개열과 다른 분류.',url:cdc2026,label:'CDC / NBDPN 2026 · 보충표 p.13'},photos:[cleftPalate,{
+      file:'cases/verified-palate-34w.jpg', stages:[3], views:['oral-ears'],
+      caption:'34주. 구개를 지나는 관상 단층 초음파에서 파란 화살표가 비강과 구강 사이의 비정상적인 연결을 가리킵니다.',
+      credit:'Fujito et al. 2025, Fig. 2 · 하단 중앙 관상 패널 · CC BY 4.0',url:pmc('PMC11928233')+'#FIG2',licenseUrl:by
+    }]
   },
   {
     views:['rnt','rnt-gap','early-face'],name:'후비강 삼각형 결손 · Abnormal retronasal triangle',
@@ -242,7 +246,9 @@ export default [
     sign:'코 뒤 관상면에서 상악골 전두돌기 두 선과 일차 구개가 만드는 삼각형의 아래쪽 밝은 선이 끊어집니다.',
     next:'RNT는 주로 일차 구개의 초기 선별 단서입니다. 재현되는 결손을 다른 단면에서 확인하며 정상 RNT로 이차·연구개열을 배제하지 않습니다.',
     stages:[1],source:'https://pubmed.ncbi.nlm.nih.gov/20014330/',sourceLabel:'Sepulveda et al. 2010 · Retronasal triangle 원문 연구',
-    photos:[{...cleftPalate,caption:'다른 시기의 구개열 참고: '+cleftPalate.caption+' 이 영상은 1분기 RNT 단면이 아님.'}],
+    photos:[{file:'cases/verified-rnt-cleft-first.jpg', stages:[1], views:['early-face','rnt','rnt-gap'],
+        caption:'1분기 코 뒤 관상면. Fig. 4E에서 후비강 삼각형 바닥인 일차 구개의 밝은 선이 정중부에서 넓게 끊겨 있습니다. 이 사진의 개별 촬영 주수는 미보고입니다.',
+        credit:'Iliescu et al. 2015, Fig. 4E · 해당 패널 발췌 · CC BY-NC 4.0',url:'https://doi.org/10.5005/jp-journals-10009-1411',licenseUrl:'https://creativecommons.org/licenses/by-nc/4.0/'}],
     figure:{url:'https://www.thieme-connect.com/products/ejournals/pdf/10.1007/s40556-020-00262-7.pdf#page=3',label:'Lakshmy et al. 2020, Figure 2b · 1분기 일측 구순구개열의 비정상 RNT; 같은 그림의 다른 단면과 비교'}
   },
   {
@@ -295,7 +301,13 @@ export default [
     sign:'정상 수정체의 어두운 중심 대신 내부가 밝게 차거나, 고에코 점 또는 이중 고리 모양이 보입니다.',
     next:'양측 안구·다른 장기를 평가하고 출생 후 안과 평가 등으로 확인합니다. 초음파 양상만으로 원인 질환을 특정하지 않습니다.',
     stages:[2,3],source:'https://pubmed.ncbi.nlm.nih.gov/33728625/',sourceLabel:'Qin et al. 2021 온라인/2022 · 선천백내장 41예',
-    rate:{kind:'질환군 내 형태 관찰률',value:'치밀한 고에코 수정체 16/41(39.0%)',population:'4개 의뢰기관, 2004년 8월–2019년 2월; 해부학검사 788,751건에서 산전 진단 후 확인된 백내장 41태아. 출생 유병률 또는 전체 검사 민감도가 아님.',url:'https://pubmed.ncbi.nlm.nih.gov/33728625/',label:'Qin et al. · 41예 원문 연구'},photos:[cataracts]
+    rate:{kind:'질환군 내 형태 관찰률',value:'치밀한 고에코 수정체 16/41(39.0%)',population:'4개 의뢰기관, 2004년 8월–2019년 2월; 해부학검사 788,751건에서 산전 진단 후 확인된 백내장 41태아. 출생 유병률 또는 전체 검사 민감도가 아님.',url:'https://pubmed.ncbi.nlm.nih.gov/33728625/',label:'Qin et al. · 41예 원문 연구'},
+    photos:[cataracts,{
+      file:'cases/verified-cataract-orbit-axial-2t.jpg',views:['orbit'],stages:[2],
+      caption:'2분기 안와 축상면. 양쪽 수정체(L) 내부의 밝은 에코를 화살촉으로 표시했습니다. 개별 촬영 주수는 원문에 기재되지 않았습니다.',
+      credit:'Mak & Leung, 2019 · Fig. 13 · CC BY-NC 3.0',
+      url:pmc('PMC6323313')+'#f13-usg-18031',licenseUrl:'https://creativecommons.org/licenses/by-nc/3.0/'
+    }]
   },
   {
     views:['oral-ears'],name:'소이증 · Microtia',

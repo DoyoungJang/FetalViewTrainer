@@ -1,5 +1,5 @@
 import {extendedGuide} from './extended-views.js?v=48';
-import {renderDoppler} from './doppler.js?v=48';
+import {renderDoppler} from './doppler.js?v=52';
 import {supplementaryFor} from './supplementary-measurements.js?v=48';
 // Educational measurement guidance. No patient measurements or automatic diagnoses.
 const refs={

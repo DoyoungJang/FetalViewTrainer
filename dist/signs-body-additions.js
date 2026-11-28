@@ -60,13 +60,16 @@ export default [
   {
     views:['pelvis','kidneys','kidneycor','target-abdomen'],
     name:'방광 안의 요관류 · Intravesical ureterocele',
-    showCaseAcrossStages:true,
+    stageFigures:{3:{url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC13061477/#jiaps_232_25-f001',label:'Paul 등, Fig. 1a · 32주 태아 방광 내 요관류. 촬영 방향 미기재'}},
+
     sign:'방광 안에 얇은 벽으로 둘러싸인 둥근 무에코 공간이 보여 방광 속에 작은 방광이 있는 것처럼 보입니다. 같은 쪽 요관·신우의 확장이 동반될 수 있습니다.',
     next:'충만·배뇨 중 모양과 요관 연결을 확인하고 중복 집합계·상극·반대 신장을 살핍니다. 방광 밖의 골반 낭종과 구별하며 산후 신장·방광 검사로 구조와 폐쇄 여부를 확인합니다.',
     stages:[2,3],source:pmc('PMC13061477'),sourceLabel:'Paul et al. 2026 · Antenatal giant ureterocele case',
     rate:{kind:'산전 발견·출생 후 확인된 요관류의 아형',value:'방광내형 7 / 22명 (32%)',population:'산전 요관류가 의심되고 출생 후 확진된 22명 중 방광내형은 7명, 방광외형은 15명이었습니다. 분모는 전체 임신이 아닌 확진군입니다.',url:'https://pubmed.ncbi.nlm.nih.gov/31307746/',label:'Antenatally detected ureterocele · 산전·산후 대조 연구'},
     figure:{url:pmc('PMC13061477','jiaps_232_25-f001'),label:'Fig. 1a · 32주 방광 내부 낭성 병변; 1b는 산후 초음파'},
-    photos:[{file:'cases/inline-ureterocele.png',caption:'21+6주 산전 초음파: 방광 안쪽의 얇은 벽을 가진 작은 낭성 공간이 요관류입니다. 이 증례에는 오른쪽 중복 집합계·수신증이 동반되었습니다.',credit:'Solinho et al. 2023, Figure 1a · CC BY-NC-SA 4.0 · a 패널 추출, 병변 픽셀 변경 없음',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC10413404/#jmu.jmu_8_22-f001',licenseUrl:'https://creativecommons.org/licenses/by-nc-sa/4.0/',stages:[2]}]
+    photos:[{file:'cases/inline-ureterocele.png', views:['pelvis'], stages:[2],
+      caption:'21주 6일 태아 방광 단면. 방광 안의 얇은 벽으로 둘러싸인 작은 낭성 공간이 요관류입니다. 이 증례에는 오른쪽 중복 집합계와 수신증이 동반되었습니다.',
+      credit:'Solinho et al. 2023, Figure 1a · CC BY-NC-SA 4.0 · a 패널 추출',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC10413404/#jmu.jmu_8_22-f001',licenseUrl:'https://creativecommons.org/licenses/by-nc-sa/4.0/'}]
   },
   {
     views:['pelvis','genitalia','target-abdomen'],
