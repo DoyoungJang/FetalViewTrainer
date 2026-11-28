@@ -43,6 +43,7 @@ for (const file of await readdir('dist/cases')) assert(imageFiles.has('cases/' +
 
 const standards = phases.flatMap(p => p.lessons);
 const supplements = supplementModules.flatMap(module => module.trimesters.map(trimester => ({...module, trimester, clinicalModule:true})));
+const inlineCasesSeen = new Set();
 for (const view of [...standards, ...supplements]) {
   const clinical = clinicalFor(view);
   const records = atlas.filter(record => record.views.includes(clinical.key));
@@ -55,10 +56,23 @@ for (const view of [...standards, ...supplements]) {
   const primaryCards = html.split('<details class="sign-other">')[0];
   for (const record of current) {
     assert(primaryCards.includes(record.name.replaceAll('&', '&amp;')), 'Missing active sign: ' + record.name);
+    if (!record.showCaseAcrossStages) continue;
+    const card = primaryCards.split('<article class="sign-card"').slice(1)
+      .find(section => section.includes('<h4>' + record.name + '</h4>')).split('</article>')[0];
+    const visible = card.split('<details')[0];
+    const eligible = record.photos.filter(photo => !photo.views || photo.views.includes(clinical.key));
+    const sameStage = eligible.find(photo => photo.stages.includes(view.trimester));
+    const example = sameStage || eligible[0];
+    for (const photo of record.photos.filter(photo => !eligible.includes(photo))) assert(!card.includes(photo.file), record.name);
+    assert(visible.includes('src="' + example.file + '"'), 'Case photo hidden: ' + record.name);
+    assert.equal(visible.includes('비교 사진 · '), !sameStage, record.name);
+    assert.equal(card.split('src="' + example.file + '"').length, 2, record.name);
+    inlineCasesSeen.add(record.name);
   }
   const other = records.filter(record => !current.includes(record));
   if (other.length) assert(html.includes('다른 분기에서 평가하는 소견 (' + other.length + ')'), view.id);
 }
+assert.equal(inlineCasesSeen.size, 14, 'Expected an inline ultrasound for each of the fourteen formerly link-only findings');
 const covered = new Set(atlas.flatMap(record => record.views));
 assert.deepEqual([...covered].sort(), Object.keys(clinicalCatalog).sort());
 const withFigures = atlas.filter(record => record.photos?.length || record.figure).length;

@@ -41,7 +41,13 @@ export default [
   next:'판막과 심실 기능, 승모판 유입·역류, 궁 혈류를 함께 평가합니다. 심박출량이 낮으면 협착이 심해도 속도가 높지 않을 수 있으며, 일부는 임신 중 좌심계 저형성으로 진행합니다.',
   source:pmc('PMC9324970'),sourceLabel:'Tulzer et al. 2022 · 중증 대동맥판 협착 태아 연구',
   rate:{kind:'시술 선정군 내 내막 섬유탄성증 소견',value:'103 / 103 (연구에서 모든 태아에 관찰)',population:'오스트리아 Linz, 2001–2020. 진행성 HLHS를 동반한 중증 AS로 태아 판막성형술을 받은 103태아의 선별된 집단입니다. 모든 태아 AS에 적용하는 빈도가 아닙니다.',url:pmc('PMC9324970'),label:'Tulzer et al. 2022 · Methods/Results'},
-  figure:{url:pmc('PMC9324970')+'#uog24792-fig-0001',label:'Figure 1 · 27주 중증 AS·진행성 HLHS, 이완말 4CV의 심실·판막 치수'}
+  figure:{url:pmc('PMC9324970')+'#uog24792-fig-0001',label:'Figure 1 · 27주 중증 AS·진행성 HLHS, 이완말 4CV의 심실·판막 치수'},
+  showCaseAcrossStages:true,
+  photos:[
+   {file:'cases/inline-heart-as-lvot.webp',views:['lvot'],stages:[2],caption:'24주 2일 좌심실 유출로 색도플러. AS 표시는 좁아진 대동맥판을 지나는 가는 혈류 제트, MI 표시는 승모판 역류입니다.',credit:'Walter 등, 2022 · Fig. 1, 화면 표시용 크기 조정',url:'https://www.mdpi.com/2077-0383/11/11/3058#fig1',licenseUrl:by4},
+   {file:'cases/inline-heart-as-4cv.jpg',views:['heart'],caption:'24주 4CV. 중증 대동맥판 협착 증례의 크게 확장된 좌심실(LV)입니다. Figure 1A만 발췌했으며, 이 정지영상에서 판막 개방이나 수축 기능 자체를 판정할 수는 없습니다.',credit:'Tulzer et al. 2022, Frontiers in Pediatrics, Figure 1A · 패널 발췌 · CC BY 4.0',url:pmc('PMC9304816')+'#F1',licenseUrl:by4,stages:[2]},
+   {file:'cases/inline-heart-as-arch.jpg',views:['vessels','aoarch'],caption:'중증 대동맥판 협착 태아의 3혈관 단면 컬러 도플러. 동맥관의 전향 혈류(빨강)와 대동맥궁의 역행 혈류(파랑)가 대비됩니다. Figure 2A 발췌; 개별 촬영 주수는 원문에 명시되지 않았습니다.',credit:'Tulzer et al. 2022, Frontiers in Pediatrics, Figure 2A · 패널 발췌 · CC BY 4.0',url:pmc('PMC9304816')+'#F2',licenseUrl:by4,stages:[]}
+  ]
  },
  {
   views:['heart','orthogonal-4cv','lvot','vessels','aoarch'],stages:[2,3],
@@ -54,13 +60,16 @@ export default [
   photos:[photo('hlhs.jpg','Figure 1 산전 4CV: 작은 좌심실과 상대적으로 큰 우심계. 18주에 HLHS가 진단된 증례이며, 이 그림의 개별 촬영 주수는 원문에 따로 적혀 있지 않습니다.','Wenners et al. 2013, Figure 1 · CC BY 2.0',hlhs+'#F1',[],'https://creativecommons.org/licenses/by/2.0/')]
  },
  {
-  views:['rvot','heart','high-sax','threev','threevpa','ductarch'],stages:[2,3],
+  views:['rvot','heart','high-sax','threev','threevpa','vessels','ductarch'],stages:[2,3],
   name:'폐동맥판 전향 혈류 소실 · Pulmonary atresia with intact ventricular septum suspicion',
   sign:'심실중격 교통이 확인되지 않는 상태에서 폐동맥판 전향 혈류가 보이지 않습니다. 작거나 두꺼운 우심실, 삼첨판 역류, 동맥관에서 폐동맥으로 향하는 역행 공급이 동반될 수 있습니다.',
   next:'저속 컬러·여러 단면으로 극심한 협착과 폐쇄를 구분하고, 관상동맥 연결과 우심실 크기·기능을 평가합니다. 태아 초음파만으로 우심실 의존성 관상순환을 배제할 수 없습니다.',
   source:pmc('PMC3663157'),sourceLabel:'Polat & Danısman 2012 · 태아 PA/IVS 증례',
   rate:{kind:'PA/IVS 출생 발생률',value:'생존출생 100,000건당 4.5',population:'영국·아일랜드 인구기반 연구, 1991–1995 생존출생 PA/IVS 183예. 산전 진단과 임신결과의 영향을 받는 과거 출생 자료이며 현재 한국의 빈도가 아닙니다.',url:'https://pubmed.ncbi.nlm.nih.gov/9714114/',label:'Daubeney et al. 1998 · UK/Eire 연구'},
-  figure:{url:pmc('PMC3663157')+'#F1',label:'Figure 1A · 시술 전 RVOT의 전향 혈류 소실; B/C는 28주 시술 후 회복 영상'}
+  figure:{url:pmc('PMC3663157')+'#F1',label:'Figure 1A · 시술 전 RVOT의 전향 혈류 소실; B/C는 28주 시술 후 회복 영상'},
+  showCaseAcrossStages:true,
+  photos:[{file:'cases/inline-heart-pa-rvot.png',views:['rvot','high-sax','ductarch'],stages:[2],caption:'24주 우심실 유출로 색도플러. 원문은 두꺼워진 폐동맥판(PV)을 거쳐 주폐동맥(MPA)으로 들어가는 전향 혈류가 검출되지 않았고 주폐동맥에 역행 혈류가 보였다고 보고했습니다. 이 사진이 보여 주는 소견은 폐동맥판 폐쇄이며, 심실중격은 별도 단면에서 평가합니다.',credit:'Zhang 등, 2016 · Fig. 6b 발췌',url:pmc('PMC4928259')+'#Fig6',licenseUrl:by4},
+   {file:'cases/inline-heart-paivs-3vt.jpg',views:['heart','vessels','threev','threevpa'],caption:'23주 PA/IVS 증례의 산전 3VT. 화살표가 폐쇄된 폐동맥 부위를 표시합니다. Figure 3B만 발췌했으며, 회색조 사진이므로 전향 혈류 소실은 별도의 컬러·PW 도플러로 확인해야 합니다.',credit:'Liu et al. 2019, Medicine, Figure 3B · 산전 패널 발췌 · CC BY 4.0',url:pmc('PMC6824646')+'#F3',licenseUrl:by4,stages:[2]}]
  },
  {
   views:['lvot','rvot','high-sax','pa-bifurcation'],stages:[2,3],
@@ -69,7 +78,9 @@ export default [
   next:'평행한 혈관이나 대동맥 기승 한 장만으로 DORV라 하지 않습니다. 두 판막의 심실 연결, VSD 위치, 유출로 협착과 궁을 여러 단면에서 확인합니다.',
   source:pmc('PMC9551261'),sourceLabel:'2022 · DORV와 삼첨판폐쇄 산전 증례',
   rate:birth('DORV','생존출생 10,000건당 2.6 (95% CI 2.5–2.8)'),
-  figure:{url:pmc('PMC9551261')+'#F4',label:'Figure 4 · 18주, 두 동맥의 우심실 우세 연결; 삼첨판폐쇄·폐동맥협착 동반'}
+  figure:{url:pmc('PMC9551261')+'#F4',label:'Figure 4 · 18주, 두 동맥의 우심실 우세 연결; 삼첨판폐쇄·폐동맥협착 동반'},
+  showCaseAcrossStages:true,
+  photos:[{file:'cases/inline-heart-dorv.jpg',caption:'태아 유출로 단면. 원문에서 두 유출로(OF1·OF2)가 우심실(RV)에서 기시하는 DORV로 제시한 Figure 19입니다. 개별 촬영 주수는 미기재이며, 두 혈관의 이름과 전체 연결은 연속 단면으로 확인해야 합니다.',credit:'Chaubal & Chaubal 2009, Indian Journal of Radiology and Imaging, Figure 19 · CC BY 2.0',url:pmc('PMC2747399')+'#F0019',licenseUrl:'https://creativecommons.org/licenses/by/2.0/',stages:[]}]
  },
  {
   views:['vessels','aoarch','ductarch'],stages:[2,3],
@@ -108,7 +119,9 @@ export default [
   next:'다른 구조 이상·성장제한·표지자가 없는지 먼저 확인합니다. SMFM은 혈청 또는 cfDNA 선별 음성인 고립 EIF에 추가 심초음파·추적 초음파·출생 후 검사를 권하지 않습니다. 미선별 상태라면 염색체 선별 선택지를 상담합니다.',
   source:'https://publications.smfm.org/publications/394-society-for-maternal-fetal-medicine-consult-series-57/',sourceLabel:'SMFM Consult #57 · 2025 재확인',
   rate:{kind:'정상 핵형 분류군 내 고립 EIF 관찰률',value:'4,416 / 102,847 (4.29%)',population:'독일 단일 산전기관, 2000–2016, 14+0–21+6주. 출생 표현형 정상도 정상 핵형군에 포함한 후향 자료입니다. 이 수치는 EIF 태아의 다운증후군 확률이 아닙니다.',url:pmc('PMC7062549'),label:'Wrede et al. 2020 · Results'},
-  figure:{url:'https://hasekidergisi.com/articles/doi/haseki.galenos.2021.7841',label:'Guleroglu et al. 2022, Figure 1 · 태아 좌심실 EIF; 개별 촬영 주수 미기재'}
+  figure:{url:'https://hasekidergisi.com/articles/doi/haseki.galenos.2021.7841',label:'Guleroglu et al. 2022, Figure 1 · 태아 좌심실 EIF; 개별 촬영 주수 미기재'},
+  showCaseAcrossStages:true,
+  photos:[{file:'cases/inline-heart-eif.jpg',caption:'13+1주(영상 표기) 4CV의 좌심실 EIF(화살표). 본문에는 12주 내원으로 기술되어 있어 촬영 주수는 화면 표기를 따랐습니다. 1분기 참고 증례이며, 이를 1분기 염색체 이상 선별 지표로 적용하는 근거는 아닙니다.',credit:'Koutras et al. 2021, Folia Medica, Figure 1 · 원본 PDF 그림 추출 · CC BY 4.0',url:'https://foliamedica.bg/article/54171/download/pdf/515498#page=2',licenseUrl:by4,stages:[1]}]
  },
  {
   views:['rhythm'],stages:[2,3],
@@ -117,7 +130,9 @@ export default [
   next:'심방과 심실을 함께 기록하여 차단된 PAC·PVC와 구분합니다. 빈도·반복 패턴·짧은 빈맥 구간·심기능을 확인하고 임상 위험에 맞춰 리듬을 추적합니다.',
   source:tissue,sourceLabel:'Tutschek & Schmidt 2011 · 태아 조직 도플러 연구',
   rate:{kind:'확인된 PAC 집단 내 동반 심장기형',value:'14 / 939 (1.5%)',population:'Amsterdam 2개 태아의학기관, 2007–2022. 확인된 PAC 전체 집단의 값이며 전도성 PAC만의 빈도가 아닙니다. 의뢰 전 알려진 심장기형 등은 제외했습니다.',url:'https://pubmed.ncbi.nlm.nih.gov/38030959/',label:'Bet et al. 2024 · PAC 코호트'},
-  figure:{url:tissue+'#uog9070-fig-0002',label:'Figure 2b · 전도성 PAC의 조기 심방 신호와 뒤따르는 심실 신호; 주수 미기재'}
+  figure:{url:tissue+'#uog9070-fig-0002',label:'Figure 2b · 전도성 PAC의 조기 심방 신호와 뒤따르는 심실 신호; 주수 미기재'},
+  showCaseAcrossStages:true,
+  photos:[{file:'cases/inline-heart-conducted-pac.jpg',caption:'태아 심장의 컬러 M-mode. 심방벽 운동을 따라가면 정상 심방수축 두 번 뒤에 조기 심방수축이 나타납니다. 조기수축 직후에도 좌심실 유출로의 박출 신호가 보여 심실로 전도된 삼단맥임을 알 수 있습니다. 이 그림의 촬영 주수는 원문에 기재되지 않았습니다.',credit:'Chen 등, 2015 · China Medical Devices 30(6), 55–58 · Fig. 1 원본',url:'https://cs.china-cmd.org/zgylsb/CN/PDF/10.3969/j.issn.1674-1633.2015.06.012#page=3',licenseUrl:'https://creativecommons.org/licenses/by-nc-nd/4.0/',stages:[]}]
  },
  {
   views:['rhythm'],stages:[2,3],
@@ -126,6 +141,8 @@ export default [
   next:'한 박동만으로 판단하지 않고 M-mode·동시 도플러에서 심방과 심실의 관계를 반복 확인합니다. 지속되면 구조·기능·심근질환과 전기적 질환 가능성을 평가하며 초음파로 QT 간격을 직접 확진하지 않습니다.',
   source:tissue,sourceLabel:'Tutschek & Schmidt 2011 · PVC의 조직 도플러·M-mode',
   rate:{kind:'조기수축 도플러 연구의 분석군 구성',value:'심실 조기수축 6 / 14명',population:'부정맥으로 의뢰되어 고립성 조기수축 파형을 분석할 수 있었던 14명 중 PVC 6명, PAC 8명이었습니다. 전체 태아의 PVC 발생빈도는 이 분석으로 추정할 수 없습니다.',url:'https://pubmed.ncbi.nlm.nih.gov/33164296/',label:'Teramachi 등 · 태아 도플러 연구'},
-  figure:{url:tissue+'#uog9070-fig-0003',label:'Figure 3 · 같은 태아의 PVC: a/c 조직 도플러, b M-mode; 주수 미기재'}
+  figure:{url:tissue+'#uog9070-fig-0003',label:'Figure 3 · 같은 태아의 PVC: a/c 조직 도플러, b M-mode; 주수 미기재'},
+  showCaseAcrossStages:true,
+  photos:[{file:'cases/inline-heart-pvc.jpg',caption:'33주에 평가된 태아 부정맥 증례의 PW 도플러. 원문 Figure 1에서 연속 조기 심실박동(couplet)으로 확인한 파형입니다. 사진에 채취 혈관 이름은 명시되지 않았으며, 심방·심실 관계는 원문의 M-mode·PW 평가와 함께 해석합니다.',credit:'Gozar et al. 2021, International Journal of Environmental Research and Public Health, Figure 1 · CC BY 4.0',url:pmc('PMC8657716')+'#ijerph-18-12796-f001',licenseUrl:by4,stages:[3]}]
  }
 ];
